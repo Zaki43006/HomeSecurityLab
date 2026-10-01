@@ -28,10 +28,10 @@ _What this lab is, what it does, and why I built it._
 - SSH access configured for remote administration (`ssh zaki@192.168.61.10`)
 
 **Login page:**
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/418ab575-84f4-426c-82a6-d3ff46cf30b3" />
+<img width="800" alt="image" src="[the one currently under 'Dashboard home:']" />
 
 **Dashboard home:**
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/a0cb7b84-bf86-4b33-90b9-fb8659eec813" />
+<img width="800" alt="image" src="[the one currently under 'Login page:']" />
 
 
 ## Detection Scenarios
