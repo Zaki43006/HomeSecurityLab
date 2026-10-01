@@ -29,6 +29,7 @@ _What this lab is, what it does, and why I built it._
 
 **Login Page**
 <img width="1915" height="906" alt="image" src="https://github.com/user-attachments/assets/a0cb7b84-bf86-4b33-90b9-fb8659eec813" />
+
 **Dashboard**
 <img width="1916" height="905" alt="image" src="https://github.com/user-attachments/assets/418ab575-84f4-426c-82a6-d3ff46cf30b3" />
 
