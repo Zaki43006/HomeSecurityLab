@@ -21,6 +21,7 @@ _What this lab is, what it does, and why I built it._
 | VM | OS | Purpose | IP (VMnet1) | Specs |
 |---|---|---|---|---|
 | Wazuh-Manager | Ubuntu Server 24.04.5 LTS | SIEM (manager + indexer + dashboard) | 192.168.61.10 | 8GB RAM, 2 vCPU, 60GB disk |
+| Windows-Endpoint | Windows 11 Pro | Monitored endpoint | 192.168.61.40 | 6GB RAM, 2 vCPU, 64GB disk |
 
 ### Wazuh Installation
 - Installed using Wazuh's all-in-one install script (`wazuh-install.sh -a`), v4.9
