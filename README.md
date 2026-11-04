@@ -94,5 +94,56 @@ Two things stood out when looking at the alerts closely:
 **Next Step**
 The Windows Security log doesn't capture source IP for SSH failures — OpenSSH keeps that information in its own separate log instead. The plan is to handle this with a Python log analyzer: it will pull the source IP from OpenSSH's log and correlate it with the matching failed-login alert from Wazuh, so there's still one central place (Wazuh) to monitor, instead of needing to check two separate logs manually.
 
+### Scenario 2: RDP Brute-Force Attack (Hydra)
+
+**Objective**
+Test whether Wazuh can detect a brute-force attempt against RDP, and see if it captures the attacker's IP this time (unlike Scenario 1).
+
+**Setup**
+Enabled Remote Desktop on Windows-Endpoint, turned off Network Level Authentication (lab only — never do this on a real machine), and opened the firewall for RDP. Confirmed port 3389 was open with:
+
+```bash
+nmap -p 3389 192.168.61.40
+```
+
+<img width="623" height="157" alt="image" src="https://github.com/user-attachments/assets/f9b6a69a-6d5d-4c16-9dfc-090c78400e6f" />
+
+
+**Attack**
+Ran Hydra from Kali against RDP, same password list as before:
+
+```bash
+printf "password\n123456\nadmin\nletmein\nqwerty\n" > ~/pw.txt
+hydra -l zaki -P ~/pw.txt rdp://192.168.61.40
+```
+
+<img width="970" height="242" alt="image" src="https://github.com/user-attachments/assets/94c372fc-fce3-4ae0-8f32-5510b341ba0b" />
+
+
+**Result**
+All 5 passwords failed, as expected.
+
+**Detection**
+Wazuh picked it up — 6 alerts showed up, one more than the 5 passwords tried. All matched:
+
+- **Rule ID:** 60122 — "Logon Failure - Unknown user or bad password"
+- **Rule level:** 5
+- **Source:** Windows Security Event Log, Event ID 4625
+
+<img width="1886" height="302" alt="image" src="https://github.com/user-attachments/assets/fe63929a-e789-419a-9fc2-3b026bbda1d4" />
+
+
+The extra alert is likely from RDP's connection/handshake process, not a 1:1 match with each password like SSH was.
+
+**Finding**
+This time, the source IP actually showed up in the alert — `192.168.61.20`, the Kali box. This is different from Scenario 1, where the SSH failures had no IP at all.
+
+<img width="952" height="267" alt="image" src="https://github.com/user-attachments/assets/8316b8e6-9ab1-48d0-93de-e3afe27651b5" />
+
+The reason: RDP is a real network logon type in Windows (logon type 3), so Windows' own Security auditing is built to track where the connection came from. SSH doesn't work that way — it just hands a username/password to Windows to check, with no network details attached. So RDP gives full attacker info out of the box, while SSH needs an extra step (the planned Python analyzer) to get the same info.
+
+**Takeaway**
+Not every login method logs the same way. RDP auditing is more complete by default than SSH, at least on Windows.
+
 ## Lessons Learned
 _Optional wrap-up once the lab is further along._
