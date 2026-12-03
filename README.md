@@ -154,5 +154,4 @@ The reason: RDP is a real network logon type in Windows (logon type 3), so Windo
 - Add a second target VM (Ubuntu + DVWA) to test web application attacks.
 - Look into Sysmon or Windows Firewall logging to catch the Nmap scan gap found above.
 
-**Takeaway**
-Not every login method logs the same way. RDP auditing is more complete by default than SSH, at least on Windows.
+
