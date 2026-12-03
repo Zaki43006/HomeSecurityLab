@@ -144,6 +144,3 @@ The reason: RDP is a real network logon type in Windows (logon type 3), so Windo
 
 **Takeaway**
 Not every login method logs the same way. RDP auditing is more complete by default than SSH, at least on Windows.
-
-## Lessons Learned
-_Optional wrap-up once the lab is further along._
