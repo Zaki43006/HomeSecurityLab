@@ -4,7 +4,7 @@ A self-hosted SOC lab simulating and detecting real attack techniques using Wazu
 ## Overview
 A home SOC lab where I simulate common attacks (port scans, brute-force logins, credential abuse) against monitored endpoints and detect them with the Wazuh SIEM. Built to practice detection, alert triage, and incident response in an isolated virtual network.
 ## Architecture
-
+*(diagram planned — see Next Steps)*
 ## Setup
 ### Hypervisor
 - VMware Workstation Pro 26H1 (free for personal use)
@@ -141,6 +141,18 @@ This time, the source IP actually showed up in the alert — `192.168.61.20`, th
 <img width="952" height="267" alt="image" src="https://github.com/user-attachments/assets/8316b8e6-9ab1-48d0-93de-e3afe27651b5" />
 
 The reason: RDP is a real network logon type in Windows (logon type 3), so Windows' own Security auditing is built to track where the connection came from. SSH doesn't work that way — it just hands a username/password to Windows to check, with no network details attached. So RDP gives full attacker info out of the box, while SSH needs an extra step (the planned Python analyzer) to get the same info.
+
+## Lessons Learned
+
+- Not every login method logs the same way — RDP auditing captured the attacker's source IP out of the box, but SSH on Windows didn't, because of how OpenSSH hands authentication off to Windows' native auditing.
+- Wazuh logs each failed login as its own separate alert. It doesn't automatically group repeated failures from the same source into one "brute-force" alert — that takes a custom rule or separate correlation logic.
+- Default detection coverage has gaps worth checking, not assuming — a basic Nmap scan against the Windows endpoint produced no alert at all, since the host-based agent only reads logs and a SYN scan never completes a full connection.
+
+## Next Steps
+
+- Build a Python log analyzer that correlates failed-login alerts across Wazuh (Windows) and auth.log (Linux), flags brute-force patterns by source IP and time window, and surfaces the MITRE ATT&CK technique for each finding.
+- Add a second target VM (Ubuntu + DVWA) to test web application attacks.
+- Look into Sysmon or Windows Firewall logging to catch the Nmap scan gap found above.
 
 **Takeaway**
 Not every login method logs the same way. RDP auditing is more complete by default than SSH, at least on Windows.
